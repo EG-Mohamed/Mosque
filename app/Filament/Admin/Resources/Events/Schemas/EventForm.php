@@ -24,10 +24,13 @@ class EventForm
                         TranslatableTabs::make()
                             ->schema([
                                 TextInput::make('title')->label(__('Title'))->required(),
-                                RichEditor::make('description')->label(__('Description'))->columnSpanFull(),
+                                RichEditor::make('description')
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsVisibility('public')->label(__('Description'))->columnSpanFull(),
                                 TextInput::make('location')->label(__('Location')),
                             ]),
                         FileUpload::make('image')
+                            ->disk('public')
                             ->label(__('Image'))
                             ->image()
                             ->directory('events')

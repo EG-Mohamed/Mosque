@@ -86,12 +86,14 @@ class MosqueSettings extends Settings
                         Tab::make(__('Branding'))
                             ->schema([
                                 FileUpload::make('branding.logo')
+                                    ->disk('public')
                                     ->label(__('Logo'))
                                     ->image()
                                     ->visibility('public')
                                     ->directory('settings'),
 
                                 FileUpload::make('branding.favicon')
+                                    ->disk('public')
                                     ->label(__('Favicon'))
                                     ->image()
                                     ->visibility('public')
@@ -154,6 +156,7 @@ class MosqueSettings extends Settings
                                 TextInput::make('hijri.adjustment_factor')->numeric()
                                     ->label(__('Hijri Adjustment Factor (days)')),
                                 AdvancedFileUpload::make('prayer.prayer_times_pdf')
+                                    ->disk('public')
                                     ->label(__('Prayer Times PDF'))
                                     ->acceptedFileTypes(['application/pdf'])
                                     ->directory('settings')

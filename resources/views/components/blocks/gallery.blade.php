@@ -12,7 +12,7 @@ if (!empty($data['collection'])) {
     x-data="{
         lightbox: false,
         activeIndex: 0,
-        images: {{ $images->map(fn($img) => ['src' => Storage::url($img->file_path), 'title' => $img->title ?? ''])->toJson() }},
+        images: {{ $images->map(fn($img) => ['src' => \App\Support\AssetPath::url($img->file_path), 'title' => $img->title ?? ''])->toJson() }},
         open(index) {
             this.activeIndex = index;
             this.lightbox = true;
@@ -48,7 +48,7 @@ if (!empty($data['collection'])) {
                 <div class="break-inside-avoid cursor-pointer overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 group"
                      @click="open({{ $index }})">
                     <div class="relative overflow-hidden">
-                        <img src="{{ Storage::url($image->file_path) }}"
+                        <img src="{{ \App\Support\AssetPath::url($image->file_path) }}"
                              alt="{{ $image->alt_text ?? $image->title ?? '' }}"
                              class="w-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-emerald-900/0 group-hover:bg-emerald-900/30 transition-all duration-300 flex items-center justify-center">

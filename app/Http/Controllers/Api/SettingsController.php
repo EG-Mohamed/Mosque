@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Storage;
+use App\Support\AssetPath;
 
 class SettingsController extends Controller
 {
@@ -17,7 +17,7 @@ class SettingsController extends Controller
             'name' => data_get($settings, 'general.name'),
             'description' => data_get($settings, 'general.description'),
             'url' => config('app.url'),
-            'logo' => $logo ? Storage::url($logo) : null,
+            'logo' => $logo ? AssetPath::url($logo) : null,
             'email' => data_get($settings, 'general.email'),
             'address' => data_get($settings, 'general.address'),
             'primary_phone' => data_get($settings, 'general.primary_phone'),

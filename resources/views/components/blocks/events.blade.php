@@ -73,7 +73,7 @@ $style = $data['style'] ?? 'grid';
                             <div class="w-full shrink-0">
                                 <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-neutral-100">
                                     @if($event->image)
-                                        <img src="{{ Storage::url($event->image) }}"
+                                        <img src="{{ \App\Support\AssetPath::url($event->image) }}"
                                              alt="{{ $event->title }}"
                                              class="w-full h-64 object-cover">
                                     @else
@@ -116,7 +116,7 @@ $style = $data['style'] ?? 'grid';
                     <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 hover:shadow-lg hover:border-emerald-200 transition-all duration-300 group flex flex-col">
                         @if($event->image)
                             <div class="relative h-48 overflow-hidden">
-                                <img src="{{ Storage::url($event->image) }}"
+                                <img src="{{ \App\Support\AssetPath::url($event->image) }}"
                                      alt="{{ $event->title }}"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute top-4 left-4">

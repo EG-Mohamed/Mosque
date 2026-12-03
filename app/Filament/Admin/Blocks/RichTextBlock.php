@@ -15,7 +15,9 @@ class RichTextBlock extends BaseBlock
         return [
             TranslatableTabs::make()
                 ->schema([
-                    RichEditor::make('content')->label(__('Content')),
+                    RichEditor::make('content')
+                        ->fileAttachmentsDisk('public')
+                        ->fileAttachmentsVisibility('public')->label(__('Content')),
                 ]),
         ];
     }

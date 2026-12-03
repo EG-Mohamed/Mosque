@@ -37,6 +37,8 @@
 
         <article class="max-w-none whitespace-pre-line text-base leading-8 text-neutral-700">
             {!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($newsItem->content)
+                ->fileAttachmentsDisk('public')
+                ->fileAttachmentsVisibility('public')
                 ->customBlocks([
                     \App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\NewsAudioBlock::class,
                     \App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\NewsVideoBlock::class,

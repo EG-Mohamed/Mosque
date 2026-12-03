@@ -28,7 +28,7 @@
 
                         @if($member->photo)
                             <div class="mb-5 flex justify-center">
-                                <img src="{{ \Illuminate\Support\Facades\Storage::url($member->photo) }}"
+                                <img src="{{ \App\Support\AssetPath::url($member->photo) }}"
                                      alt="{{ $member->name }}"
                                      class="w-24 h-24 rounded-full object-cover ring-4 ring-emerald-100">
                             </div>

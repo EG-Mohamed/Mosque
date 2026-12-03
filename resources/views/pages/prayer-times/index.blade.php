@@ -116,7 +116,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
                 @if($prayerTimesPdf)
-                    <a href="{{ \Illuminate\Support\Facades\Storage::url($prayerTimesPdf) }}"
+                    <a href="{{ \App\Support\AssetPath::url($prayerTimesPdf) }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition-colors hover:border-emerald-300 hover:bg-emerald-100 sm:col-span-1">

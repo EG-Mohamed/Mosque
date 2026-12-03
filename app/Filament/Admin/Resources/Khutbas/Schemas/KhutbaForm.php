@@ -50,19 +50,22 @@ class KhutbaForm
                     ->columns(2)
                     ->schema([
                         FileUpload::make('audio_url')
+                            ->disk('public')
                             ->label(__('Audio File'))
                             ->acceptedFileTypes(['audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/x-m4a', 'audio/wav', 'audio/ogg'])
                             ->directory('khutbas/audio'),
                         FileUpload::make('video_url')
+                            ->disk('public')
                             ->label(__('Video File'))
                             ->acceptedFileTypes(['video/mp4', 'video/quicktime', 'video/webm', 'video/x-msvideo', 'video/x-matroska'])
                             ->directory('khutbas/video'),
                         FileUpload::make('featured_image')
+                            ->disk('public')
                             ->label(__('Featured Image'))
                             ->image()
                             ->imageEditor()
                             ->directory('khutbas/images')
-                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'])
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
                             ->columnSpanFull(),
                     ]),
 

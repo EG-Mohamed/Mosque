@@ -61,6 +61,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema as DatabaseSchema;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Redberry\PageBuilderPlugin\Components\Forms\PageBuilder;
 use Statikbe\FilamentTranslationManager\FilamentTranslationManager;
 use Throwable;
@@ -171,7 +173,8 @@ class AppServiceProvider extends ServiceProvider
             ->visibility('public')
             ->extraImgAttributes(['loading' => 'lazy']));
         FileUpload::configureUsing(fn (FileUpload $fileUpload) => $fileUpload->visibility('public')
-            ->fetchFileInformation(false));
+            ->fetchFileInformation(false)
+            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => Str::ulid().'.'.($file->guessExtension() ?? 'bin')));
     }
 
     private function resolveActiveLocales(): array

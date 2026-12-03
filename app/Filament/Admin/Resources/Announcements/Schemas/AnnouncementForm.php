@@ -23,7 +23,9 @@ class AnnouncementForm
                         TranslatableTabs::make()
                             ->schema([
                                 TextInput::make('title')->label(__('Title'))->required(),
-                                RichEditor::make('content')->label(__('Content'))->columnSpanFull(),
+                                RichEditor::make('content')
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsVisibility('public')->label(__('Content'))->columnSpanFull(),
                             ]),
                         Select::make('type')
                             ->label(__('Type'))

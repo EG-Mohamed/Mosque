@@ -4,7 +4,7 @@
 
     @if($event->image)
         <div class="w-full h-80 md:h-96 overflow-hidden">
-            <img src="{{ \Illuminate\Support\Facades\Storage::url($event->image) }}"
+            <img src="{{ \App\Support\AssetPath::url($event->image) }}"
                  alt="{{ $event->title }}"
                  class="w-full h-full object-cover">
         </div>

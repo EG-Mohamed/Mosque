@@ -68,7 +68,7 @@
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center shrink-0 h-16 py-2">
                 @if(setting('branding.logo'))
-                    <img src="{{ \Illuminate\Support\Facades\Storage::url(setting('branding.logo')) }}"
+                    <img src="{{ \App\Support\AssetPath::url(setting('branding.logo')) }}"
                          alt="{{ setting('general.name') }}"
                          class="h-15 w-auto object-contain">
                 @endif

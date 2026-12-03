@@ -29,6 +29,8 @@ class NewsForm
                                 TextInput::make('title')->label(__('Title'))->required(),
                                 Textarea::make('excerpt')->label(__('Excerpt'))->rows(3),
                                 RichEditor::make('content')
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsVisibility('public')
                                     ->label(__('Content'))
                                     ->customBlocks([
                                         NewsAudioBlock::class,
@@ -43,11 +45,12 @@ class NewsForm
                             ->required()
                             ->unique(ignoreRecord: true),
                         FileUpload::make('featured_image')
+                            ->disk('public')
                             ->label(__('Featured Image'))
                             ->image()
                             ->imageEditor()
                             ->directory('news')
-                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'])
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
                             ->columnSpanFull(),
                         Select::make('categories')
                             ->label(__('Categories'))

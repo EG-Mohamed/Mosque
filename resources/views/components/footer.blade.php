@@ -6,7 +6,7 @@
             <div class="space-y-3">
                 <div class="flex items-center gap-2.5">
                     @if(setting('branding.logo'))
-                        <img src="{{ \Illuminate\Support\Facades\Storage::url(setting('branding.logo')) }}"
+                        <img src="{{ \App\Support\AssetPath::url(setting('branding.logo')) }}"
                              alt="{{ setting('general.name') }}" class="bg-white p-5 rounded">
                     @endif
                 </div>

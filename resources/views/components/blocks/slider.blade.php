@@ -68,11 +68,11 @@ $slides = \App\Models\Slider::active()->get();
                  x-transition:leave-end="opacity-0">
 
                 @if($slide->isVideo())
-                    <video src="{{ Storage::url($slide->image) }}"
+                    <video src="{{ \App\Support\AssetPath::url($slide->image) }}"
                            autoplay muted loop playsinline
                            class="absolute inset-0 w-full h-full object-cover"></video>
                 @elseif($slide->image)
-                    <img src="{{ Storage::url($slide->image) }}"
+                    <img src="{{ \App\Support\AssetPath::url($slide->image) }}"
                          alt="{{ $slide->title }}"
                          class="absolute inset-0 w-full h-full object-cover">
                 @endif

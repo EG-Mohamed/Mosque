@@ -19,6 +19,7 @@ class StaffForm
                 Section::make(__('Personal Information'))
                     ->schema([
                         FileUpload::make('photo')
+                            ->disk('public')
                             ->label(__('Photo'))
                             ->image()
                             ->directory('staff')

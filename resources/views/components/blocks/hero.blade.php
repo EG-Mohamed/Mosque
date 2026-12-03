@@ -1,7 +1,7 @@
 @php $data = $block['data'] ?? $data ?? []; @endphp
 <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-emerald-950">
     @if(!empty($data['background_image']))
-        <img src="{{ Storage::url($data['background_image']) }}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        <img src="{{ \App\Support\AssetPath::url($data['background_image']) }}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40">
     @else
         <div class="absolute inset-0 opacity-10">
             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">

@@ -5,7 +5,6 @@ namespace App\Filament\Admin\Resources\MediaItems\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use TinusG\FilamentHoverImageColumn\HoverImageColumn;
@@ -17,6 +16,7 @@ class MediaItemsTable
         return $table
             ->columns([
                 HoverImageColumn::make('file_path')
+                    ->disk('public')
                     ->label(__('Image'))
                     ->square(),
 

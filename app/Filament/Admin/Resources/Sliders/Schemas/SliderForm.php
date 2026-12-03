@@ -27,8 +27,10 @@ class SliderForm
                             ->live()
                             ->columnSpanFull(),
                         FileUpload::make('image')
+                            ->disk('public')
                             ->label(__('Image/Video'))
                             ->directory('sliders')
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime'])
                             ->visibility('public')
                             ->required()
                             ->columnSpanFull(),

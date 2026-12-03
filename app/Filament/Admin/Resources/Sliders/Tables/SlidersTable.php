@@ -17,6 +17,7 @@ class SlidersTable
         return $table
             ->columns([
                 HoverImageColumn::make('image')
+                    ->disk('public')
                     ->label(__('Image')),
 
                 TextColumn::make('media_type')

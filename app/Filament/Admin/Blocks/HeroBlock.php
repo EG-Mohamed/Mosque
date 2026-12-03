@@ -22,6 +22,7 @@ class HeroBlock extends BaseBlock
                 ]),
             TextInput::make('button_url')->label(__('Button URL')),
             FileUpload::make('background_image')
+                ->disk('public')
                 ->label(__('Background Image'))
                 ->image()
                 ->visibility('public'),

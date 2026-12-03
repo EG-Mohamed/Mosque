@@ -29,7 +29,7 @@
 
                         @if($event->image)
                             <div class="aspect-video overflow-hidden">
-                                <img src="{{ \Illuminate\Support\Facades\Storage::url($event->image) }}"
+                                <img src="{{ \App\Support\AssetPath::url($event->image) }}"
                                      alt="{{ $event->title }}"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             </div>

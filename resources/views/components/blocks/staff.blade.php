@@ -32,7 +32,7 @@ $members = \App\Models\Staff::active()->get();
                     <div class="group text-center">
                         <div class="relative inline-block mb-5">
                             @if($member->photo)
-                                <img src="{{ Storage::url($member->photo) }}"
+                                <img src="{{ \App\Support\AssetPath::url($member->photo) }}"
                                      alt="{{ $name }}"
                                      class="w-32 h-32 rounded-full object-cover mx-auto ring-4 ring-white shadow-lg group-hover:ring-emerald-200 group-hover:shadow-emerald-100 transition-all duration-300">
                             @else

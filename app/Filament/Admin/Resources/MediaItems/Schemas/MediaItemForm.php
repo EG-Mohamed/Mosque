@@ -19,6 +19,7 @@ class MediaItemForm
                 Section::make(__('Media'))
                     ->schema([
                         FileUpload::make('file_path')
+                            ->disk('public')
                             ->label(__('File'))
                             ->image()
                             ->directory('media-items')
