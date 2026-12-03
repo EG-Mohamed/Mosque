@@ -1,0 +1,60 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      APP_PATH: ${{ secrets.APP_PATH }}
+      APP_URL: ${{ secrets.APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+
+      - run: composer install --no-dev --no-interaction --no-progress --no-scripts --prefer-dist
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Pull code and run deploy script
+        run: ssh -q -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "cd $APP_PATH && git fetch --quiet origin main && git reset --hard origin/main && bash deploy.sh"
+
+      - name: Upload built assets
+        run: rsync -az --delete -e "ssh -p $SSH_PORT" public/build/ "$SSH_USER@$SSH_HOST:$APP_PATH/public/build/"
+
+      - name: Smoke test
+        run: |
+          sleep 3
+          for path in / /admin/login; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$APP_URL$path")
+            echo "$path $code"
+            test "$code" = "200"
+          done
