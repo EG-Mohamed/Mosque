@@ -31,7 +31,7 @@
     },
     "require-dev": {
         "coding-socks/lost-in-translation": "^0.3.5",
-        "eg-mohamed/laravelmissingtranslations": "^1.2",
+        "eg-mohamed/laravel-missing-translations": "^2.4",
         "fakerphp/faker": "^1.24.1",
         "fruitcake/laravel-debugbar": "^4.2.6",
         "laravel/boost": "^2.4.4",

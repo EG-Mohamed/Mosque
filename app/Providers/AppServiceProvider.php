@@ -64,6 +64,8 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Redberry\PageBuilderPlugin\Components\Forms\PageBuilder;
+use SalemAljebaly\FilamentMapPicker\Enums\TileProvider;
+use SalemAljebaly\FilamentMapPicker\MapPicker;
 use Statikbe\FilamentTranslationManager\FilamentTranslationManager;
 use Throwable;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
@@ -172,6 +174,8 @@ class AppServiceProvider extends ServiceProvider
         ImageEntry::configureUsing(fn (ImageEntry $imageEntry) => $imageEntry->checkFileExistence(false)
             ->visibility('public')
             ->extraImgAttributes(['loading' => 'lazy']));
+        MapPicker::configureUsing(fn (MapPicker $mapPicker) => $mapPicker->tileProvider(TileProvider::OpenStreetMap)
+            ->customTileUrl(TileProvider::OpenStreetMap->lightUrl(), TileProvider::OpenStreetMap->lightUrl()));
         FileUpload::configureUsing(fn (FileUpload $fileUpload) => $fileUpload->visibility('public')
             ->fetchFileInformation(false)
             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => Str::ulid().'.'.($file->guessExtension() ?? 'bin')));

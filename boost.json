@@ -2,6 +2,7 @@
     "agents": [
         "claude_code"
     ],
+    "cloud": true,
     "guidelines": true,
     "herd_mcp": false,
     "mcp": true,
@@ -11,8 +12,11 @@
     ],
     "sail": false,
     "skills": [
+        "infer-conventions",
+        "deploying-to-cloud",
         "laravel-best-practices",
-        "pest-testing",
-        "tailwindcss-development"
+        "testing-best-practices",
+        "tailwindcss-development",
+        "filament-development"
     ]
 }
