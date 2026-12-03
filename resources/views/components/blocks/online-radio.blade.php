@@ -112,7 +112,7 @@
                         <div class="text-sm text-slate-400" data-radio-count></div>
                     </div>
 
-                    <div class="mt-4 max-h-[25rem] space-y-2 overflow-y-auto pe-1" data-radio-list role="list" aria-label="{{ __('Radio stations') }}"></div>
+                    <div class="mt-4 max-h-[25rem] space-y-2 overflow-y-auto pe-1 scrollbar-elegant" data-radio-list role="list" aria-label="{{ __('Radio stations') }}"></div>
                 </div>
             </div>
         </div>

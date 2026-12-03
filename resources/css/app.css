@@ -36,6 +36,37 @@
     'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@utility scrollbar-elegant {
+    color-scheme: dark;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    transition: scrollbar-color 0.2s ease;
+
+    &:hover {
+        scrollbar-color: rgba(44, 194, 149, 0.6) transparent;
+    }
+
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.14);
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+        background: rgba(44, 194, 149, 0.6);
+    }
+}
+
 @layer components {
     .quran-player-page-highlight {
         fill: rgba(240, 179, 58, 0.34);

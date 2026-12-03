@@ -253,7 +253,7 @@ class QuranPlayer {
                                 ${this.t('close')}
                             </button>
                         </div>
-                        <div class="max-h-[calc(88vh-5rem)] overflow-y-auto p-4">
+                        <div class="max-h-[calc(88vh-5rem)] overflow-y-auto p-4 scrollbar-elegant">
                             ${this.state.openPanel === 'reciters'
                                 ? this.renderReciterPanel(reciters, { mobile: true })
                                 : this.state.openPanel === 'surahs'
@@ -290,7 +290,7 @@ class QuranPlayer {
                             ${this.renderReciterSearchClear()}
                         </div>
                     </div>
-                    <div class="mt-3 min-h-0 ${mobile ? '' : 'max-h-[36rem]'} flex-1 overflow-y-auto pe-1" data-reciter-results>
+                    <div class="mt-3 min-h-0 ${mobile ? '' : 'max-h-[36rem]'} flex-1 overflow-y-auto pe-1 scrollbar-elegant" data-reciter-results>
                         ${this.renderReciterResults(reciters)}
                     </div>
                 </div>
@@ -330,7 +330,7 @@ class QuranPlayer {
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 min-h-0 ${mobile ? '' : 'max-h-[36rem]'} flex-1 overflow-y-auto pe-2" data-surah-results>
+                <div class="mt-4 min-h-0 ${mobile ? '' : 'max-h-[36rem]'} flex-1 overflow-y-auto pe-2 scrollbar-elegant" data-surah-results>
                     ${this.renderSurahResults(surahs)}
                 </div>
             </div>
